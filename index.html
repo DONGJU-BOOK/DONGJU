@@ -1,135 +1,375 @@
-
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DONG-JU | Personal Archive</title>
-<style>
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  background: #f7f6f2;
-  color: #252923;
-  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
-}
-header {
-  padding: 28px 7%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 1px solid #deded6;
-}
-.logo { font-size: 23px; font-weight: 800; letter-spacing: 2px; }
-nav a {
-  color: inherit; text-decoration: none;
-  margin-left: 22px; font-size: 13px;
-}
-.hero {
-  padding: 110px 9% 100px;
-  min-height: 480px;
-}
-.eyebrow { color: #777b70; letter-spacing: 3px; font-size: 12px; }
-h1 {
-  font-family: Georgia, serif;
-  font-size: clamp(48px, 9vw, 100px);
-  line-height: 1.05;
-  font-weight: 400;
-  margin: 35px 0 25px;
-}
-.intro { font-size: 17px; line-height: 1.9; color: #666b60; }
-section { padding: 65px 9%; border-top: 1px solid #deded6; }
-.section-title {
-  font-family: Georgia, serif;
-  font-size: 34px; font-weight: 400;
-  margin: 0 0 30px;
-}
-.cards {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 18px;
-}
-.card {
-  background: #eae9e2;
-  padding: 30px;
-  min-height: 155px;
-}
-.card h3 { font-size: 19px; font-weight: 500; }
-.card p { color: #73766e; font-size: 14px; line-height: 1.7; }
-footer {
-  padding: 35px 9%;
-  color: #777b70;
-  font-size: 12px;
-}
-@media(max-width:600px) {
-  header { align-items: flex-start; gap: 18px; flex-direction: column; }
-  nav a { margin: 0 15px 0 0; }
-  .hero { padding-top: 75px; }
-  .cards { grid-template-columns: 1fr; }
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="그림그리는과학자 DONG-JU — Natural History, Evolution, Taxonomy">
+  <meta name="theme-color" content="#203f59">
+  <title>그림그리는과학자 | DONG-JU</title>
+  <style>
+    :root {
+      --navy: #203f59;
+      --blue: #52758c;
+      --blue-gray: #a8b9c5;
+      --slate: #777f85;
+      --silver: #dde3e6;
+      --cloud: #f3f5f5;
+      --white: #ffffff;
+      --ink: #26343d;
+      --muted: #697780;
+      --line: #d8e0e4;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+    body {
+      margin: 0;
+      background: var(--cloud);
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 82px;
+      padding: 0 7.5%;
+      background: rgba(243,245,245,.96);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(12px);
+    }
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      color: var(--navy);
+    }
+    .brand-ko { font-size: 19px; font-weight: 750; letter-spacing: -.7px; }
+    .brand-en { font: 10px var(--serif); letter-spacing: 2.5px; color: var(--slate); }
+
+    .main-nav { display: flex; align-items: center; gap: clamp(14px, 2.5vw, 34px); }
+    .main-nav a {
+      position: relative;
+      padding: 10px 0;
+      color: #52616b;
+      font-size: 10px;
+      font-weight: 650;
+      letter-spacing: 1.2px;
+      transition: color .2s ease;
+    }
+    .main-nav a:hover { color: var(--navy); }
+    .main-nav a::after {
+      content: "";
+      position: absolute;
+      left: 0; bottom: 3px;
+      width: 0; height: 1px;
+      background: var(--blue);
+      transition: width .2s ease;
+    }
+    .main-nav a:hover::after { width: 100%; }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      min-height: 650px;
+      display: flex;
+      align-items: center;
+      padding: 100px 10% 110px;
+      background:
+        radial-gradient(ellipse at 85% 35%, rgba(168,185,197,.28), transparent 38%),
+        linear-gradient(120deg, #f3f5f5 0%, #e8eef1 100%);
+      border-bottom: 1px solid var(--line);
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: 8%;
+      top: 14%;
+      width: min(36vw, 430px);
+      aspect-ratio: 1;
+      border: 1px solid rgba(82,117,140,.22);
+      border-radius: 50%;
+      box-shadow: 0 0 0 35px rgba(82,117,140,.035), 0 0 0 75px rgba(82,117,140,.025);
+      pointer-events: none;
+    }
+    .hero-content { position: relative; z-index: 1; max-width: 760px; }
+    .eyebrow {
+      color: var(--blue);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 3.4px;
+    }
+    .hero h1 {
+      margin: 30px 0 20px;
+      color: var(--navy);
+      font-size: clamp(43px, 7.2vw, 88px);
+      line-height: 1.17;
+      letter-spacing: -3.8px;
+      font-weight: 760;
+      word-break: keep-all;
+    }
+    .hero-en {
+      margin: 0;
+      color: var(--blue);
+      font: clamp(17px, 2.3vw, 25px) var(--serif);
+      letter-spacing: 2.2px;
+      line-height: 1.7;
+    }
+    .hero-rule { width: 58px; height: 2px; margin: 34px 0 24px; background: var(--blue-gray); }
+    .hero-copy {
+      max-width: 490px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 2;
+      word-break: keep-all;
+    }
+    .hero-index {
+      margin-top: 55px;
+      color: #87949b;
+      font: 11px var(--serif);
+      letter-spacing: 2px;
+    }
+
+    .section {
+      padding: 105px 10%;
+      border-bottom: 1px solid var(--line);
+      scroll-margin-top: 82px;
+    }
+    .section-head { display: flex; align-items: baseline; gap: 18px; margin-bottom: 34px; }
+    .section-no { color: var(--blue); font: 14px var(--serif); letter-spacing: 1px; }
+    .section-title {
+      margin: 0;
+      color: var(--navy);
+      font: 400 clamp(36px, 5vw, 58px)/1.1 var(--serif);
+      letter-spacing: -.8px;
+    }
+    .section-kicker {
+      margin: 0 0 16px;
+      color: var(--blue);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+    }
+    .section-intro {
+      max-width: 720px;
+      margin: 0;
+      color: #65737c;
+      font-size: 15px;
+      line-height: 2.05;
+      word-break: keep-all;
+    }
+    .about-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(220px, .8fr);
+      gap: 9%;
+      align-items: start;
+    }
+    .profile-note {
+      padding: 27px 28px;
+      background: #e8eef1;
+      border-left: 3px solid var(--blue);
+    }
+    .profile-note span {
+      display: block;
+      margin-bottom: 13px;
+      color: var(--blue);
+      font: 12px var(--serif);
+      letter-spacing: 1.5px;
+    }
+    .profile-note p { margin: 0; color: #586873; font-size: 13px; line-height: 1.9; }
+
+    .link-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 48px;
+    }
+    .link-card {
+      min-height: 150px;
+      padding: 25px 26px;
+      background: rgba(255,255,255,.64);
+      border: 1px solid var(--line);
+      transition: transform .2s ease, border-color .2s ease, background .2s ease;
+    }
+    .link-card:hover { transform: translateY(-3px); border-color: var(--blue-gray); background: var(--white); }
+    .card-no { color: var(--blue); font: 12px var(--serif); letter-spacing: 1px; }
+    .link-card h3 { margin: 17px 0 8px; color: var(--navy); font: 25px var(--serif); font-weight: 400; }
+    .link-card p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.8; }
+
+    .publication { background: #e9eef0; }
+    .education { background: #f0f3f4; }
+    .bookshop { background: var(--navy); color: var(--white); border-bottom: 0; }
+    .bookshop .section-no, .bookshop .section-kicker { color: #b5c8d3; }
+    .bookshop .section-title { color: var(--white); }
+    .bookshop .section-intro { color: #d1dce2; }
+    .bookshop .link-card { background: rgba(255,255,255,.07); border-color: rgba(255,255,255,.2); }
+    .bookshop .link-card h3 { color: var(--white); }
+    .bookshop .link-card p { color: #c2d0d8; }
+    .bookshop .card-no { color: #b5c8d3; }
+
+    .placeholder {
+      margin-top: 35px;
+      padding: 18px 20px;
+      color: #78858c;
+      background: rgba(255,255,255,.55);
+      border: 1px dashed #c4d0d6;
+      font-size: 12px;
+      line-height: 1.8;
+    }
+    .bookshop .placeholder {
+      color: #d1dce2;
+      background: rgba(255,255,255,.06);
+      border-color: rgba(255,255,255,.25);
+    }
+
+    footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 32px 10%;
+      color: #7a878e;
+      font-size: 10px;
+      letter-spacing: 1.2px;
+      background: #e8edef;
+    }
+    footer strong { color: var(--navy); font-weight: 700; }
+
+    @media (max-width: 760px) {
+      .site-header { min-height: auto; padding: 17px 6%; align-items: flex-start; flex-direction: column; gap: 14px; }
+      .main-nav { width: 100%; gap: 0; justify-content: space-between; flex-wrap: wrap; }
+      .main-nav a { font-size: 9px; letter-spacing: .5px; }
+      .hero { min-height: 560px; padding: 90px 7%; }
+      .hero::after { right: -18%; top: 12%; width: 65vw; }
+      .hero h1 { letter-spacing: -2.2px; }
+      .section { padding: 76px 7%; }
+      .about-layout { grid-template-columns: 1fr; gap: 30px; }
+      .link-grid { grid-template-columns: 1fr; gap: 10px; }
+      .link-card { min-height: 125px; }
+      footer { padding: 27px 7%; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
 </head>
 <body>
-<header>
-  <div class="logo">DONG-JU</div>
-  <nav>
-    <a href="#about">ABOUT</a>
-    <a href="#works">WORKS</a>
-    <a href="#journal">JOURNAL</a>
-  </nav>
-</header>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="그림그리는과학자 홈">
+      <span class="brand-ko">그림그리는과학자</span>
+      <span class="brand-en">DONG-JU · PERSONAL ARCHIVE</span>
+    </a>
+    <nav class="main-nav" aria-label="주요 메뉴">
+      <a href="#about">ABOUT</a>
+      <a href="#research">RESEARCH</a>
+      <a href="#publication">PUBLICATION</a>
+      <a href="#education">EDUCATION</a>
+      <a href="#bookshop">BOOKSHOP</a>
+    </nav>
+  </header>
 
-<main>
-  <div class="hero">
-    <div class="eyebrow">PERSONAL ARCHIVE · 2026</div>
-    <h1>Observe.<br>Record.<br>Imagine.</h1>
-    <p class="intro">
-      그림그리고 관찰하고 기록합니다.<br>
-      생물과 자연, 책과 예술에 관한 개인적인 아카이브.
-    </p>
-  </div>
-
-  <section id="about">
-    <div class="eyebrow">01 / ABOUT</div>
-    <h2 class="section-title">About Me</h2>
-    <p class="intro">
-      세상의 작은 것들을 관찰하고,<br>
-      그 안에서 발견한 이야기를 기록합니다.
-    </p>
-  </section>
-
-  <section id="works">
-    <div class="eyebrow">02 / WORKS</div>
-    <h2 class="section-title">Selected Works</h2>
-    <div class="cards">
-      <div class="card">
-        <h3>Illustration</h3>
-        <p>그림과 과학 일러스트레이션</p>
+  <main id="top">
+    <section class="hero">
+      <div class="hero-content">
+        <div class="eyebrow">SCIENCE · ART · NATURE</div>
+        <h1>그림그리는과학자</h1>
+        <p class="hero-en">Natural History<br>Evolution · Taxonomy</p>
+        <div class="hero-rule"></div>
+        <p class="hero-copy">
+          자연을 관찰하고 생물을 연구하며, 그림과 기록으로 세계를 이해합니다.
+          과학과 예술, 연구와 교육, 책과 공간을 연결하는 활동을 소개합니다.
+        </p>
+        <div class="hero-index">DONG-JU &nbsp; / &nbsp; FIELD · STUDY · ARCHIVE</div>
       </div>
-      <div class="card">
-        <h3>Research</h3>
-        <p>생물과 자연에 관한 관찰과 연구</p>
-      </div>
-      <div class="card">
-        <h3>Projects</h3>
-        <p>출판, 전시 및 다양한 작업</p>
-      </div>
-      <div class="card">
-        <h3>Collection</h3>
-        <p>책과 자료, 개인적인 수집 기록</p>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="journal">
-    <div class="eyebrow">03 / JOURNAL</div>
-    <h2 class="section-title">Journal</h2>
-    <p class="intro">생각과 관찰을 기록하는 공간입니다.</p>
-  </section>
-</main>
+    <section class="section" id="about">
+      <p class="section-kicker">01 — INTRODUCTION</p>
+      <div class="section-head"><span class="section-no">01</span><h2 class="section-title">ABOUT</h2></div>
+      <div class="about-layout">
+        <p class="section-intro">
+          작가이자 과학자로서의 소개와 주요 활동을 담는 공간입니다.
+          생물과 자연에 대한 관심, 연구와 창작을 이어온 과정,
+          강연 및 주요 경력을 이곳에서 소개합니다.
+        </p>
+        <div class="profile-note">
+          <span>PROFILE & ACTIVITIES</span>
+          <p>작가 소개 · 과학자 소개<br>주요 경력 및 활동<br>강연 목록 및 강연 주제</p>
+        </div>
+      </div>
+      <div class="placeholder">이 영역에 정식 프로필, 약력, 강연명과 강연 연도 등을 추가할 예정입니다.</div>
+    </section>
 
-<footer>
-  © 2026 DONG-JU. Personal Archive.
-</footer>
+    <section class="section" id="research">
+      <p class="section-kicker">02 — SCIENTIFIC INQUIRY</p>
+      <div class="section-head"><span class="section-no">02</span><h2 class="section-title">RESEARCH</h2></div>
+      <p class="section-intro">
+        연구 논문과 학술 활동을 정리하는 공간입니다.
+        발표 논문, 공동 연구, 연구 프로젝트와 전문 분야를 체계적으로 기록합니다.
+      </p>
+      <div class="link-grid">
+        <article class="link-card"><span class="card-no">R — 01</span><h3>Journal Articles</h3><p>학술지 논문 및 발표 논문 목록</p></article>
+        <article class="link-card"><span class="card-no">R — 02</span><h3>Research Projects</h3><p>연구 프로젝트와 참여 연구</p></article>
+      </div>
+      <div class="placeholder">논문명 · 저자 · 발행 연도 · 학술지 · DOI 또는 원문 링크를 추가할 예정입니다.</div>
+    </section>
+
+    <section class="section publication" id="publication">
+      <p class="section-kicker">03 — BOOKS & PUBLICATIONS</p>
+      <div class="section-head"><span class="section-no">03</span><h2 class="section-title">PUBLICATION</h2></div>
+      <p class="section-intro">
+        출간 도서와 출판 참여 이력을 소개합니다.
+        저서, 공저, 번역, 감수 등 도서와 관련된 활동을 구분해 기록합니다.
+      </p>
+      <div class="link-grid">
+        <article class="link-card"><span class="card-no">P — 01</span><h3>Books</h3><p>저서 및 공저 도서</p></article>
+        <article class="link-card"><span class="card-no">P — 02</span><h3>Contributions</h3><p>번역 · 감수 · 기타 출판 참여</p></article>
+      </div>
+      <div class="placeholder">도서 표지, 제목, 출판사, 출간 연도, ISBN 및 서점 링크를 추가할 예정입니다.</div>
+    </section>
+
+    <section class="section education" id="education">
+      <p class="section-kicker">04 — SCIENCE EDUCATION</p>
+      <div class="section-head"><span class="section-no">04</span><h2 class="section-title">EDUCATION</h2></div>
+      <p class="section-intro">
+        과학반과 교육 프로그램을 소개하는 공간입니다.
+        관찰과 탐구를 바탕으로 생물과 자연을 직접 이해하는 교육 활동을 담습니다.
+      </p>
+      <div class="link-grid">
+        <article class="link-card"><span class="card-no">E — 01</span><h3>Science Class</h3><p>과학반 소개 및 운영 방향</p></article>
+        <article class="link-card"><span class="card-no">E — 02</span><h3>Programs</h3><p>관찰 · 탐구 · 실험 교육 프로그램</p></article>
+      </div>
+      <div class="placeholder">과학반의 대상, 교육 목표, 수업 내용, 활동 사진과 모집 안내를 추가할 예정입니다.</div>
+    </section>
+
+    <section class="section bookshop" id="bookshop">
+      <p class="section-kicker">05 — A PLACE FOR BOOKS</p>
+      <div class="section-head"><span class="section-no">05</span><h2 class="section-title">BOOKSHOP</h2></div>
+      <p class="section-intro">
+        동주책방을 소개하는 공간입니다.
+        책을 중심으로 과학과 예술, 자연과 사람을 연결하는 책방의 방향과
+        전시, 모임, 문화 활동을 기록합니다.
+      </p>
+      <div class="link-grid">
+        <article class="link-card"><span class="card-no">B — 01</span><h3>About Bookshop</h3><p>동주책방 소개와 운영 철학</p></article>
+        <article class="link-card"><span class="card-no">B — 02</span><h3>Exhibitions & Events</h3><p>전시 · 모임 · 프로그램 및 활동</p></article>
+      </div>
+      <div class="placeholder">책방 사진, 위치, 운영 정보, 전시 및 모임 기록을 추가할 예정입니다.</div>
+    </section>
+  </main>
+
+  <footer>
+    <strong>그림그리는과학자 · DONG-JU</strong>
+    <span>NATURAL HISTORY · EVOLUTION · TAXONOMY</span>
+  </footer>
 </body>
 </html>
